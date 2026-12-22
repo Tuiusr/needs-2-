@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Need's</title>
+<meta name="theme-color" content="#F2E8D0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Need's">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2E8D0;--surf:#F9F2E0;--ink:#3A3126;--mut:#6F6048;--line:#D8CAA8;--acc:#5B4A32;--accink:#F9F2E0;--warn:#8A4B1F;--ok:#4F6B3A;--bl:#2F5D80;--blbg:#D6E2EC;--am:#7A5412;--ambg:#EEDDB0;--okbg:#E1EAD3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1B15;--surf:#2A251D;--ink:#E4D8BD;--mut:#A39578;--line:#3D3528;--acc:#D9C49A;--accink:#1F1B15;--warn:#D9A066;--ok:#9DBB7E;--bl:#9CC3E6;--blbg:#2B3F52;--am:#E6C77F;--ambg:#4A3D22;--okbg:#2F3D26;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F1B15;--surf:#2A251D;--ink:#E4D8BD;--mut:#A39578;--line:#3D3528;--acc:#D9C49A;--accink:#1F1B15;--warn:#D9A066;--ok:#9DBB7E;--bl:#9CC3E6;--blbg:#2B3F52;--am:#E6C77F;--ambg:#4A3D22;--okbg:#2F3D26;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,"Times New Roman",serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 110px}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;margin:0}
+h1{font-size:2rem;line-height:1.1}
+h2{font-size:1.15rem;margin:28px 0 8px}
+.date{color:var(--mut);margin:4px 0 16px;text-transform:capitalize}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 7px;color:var(--mut);text-decoration:none;font-size:.6875rem;border-top:3px solid transparent;margin-top:-1px}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current="page"]{color:var(--acc);border-top-color:var(--acc);font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input,select{font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-width:0}
+input[type=text]{flex:1 1 180px}
+.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--accink);border:0;border-radius:3px;padding:10px 18px;cursor:pointer}
+.list{background:var(--surf);border:1px solid var(--line);border-radius:3px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.row .s{color:var(--mut);font-size:.875rem}
+.link{color:inherit;text-decoration:none;justify-content:space-between}
+.link b{color:var(--acc);font-weight:600}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);background:none;cursor:pointer;flex:none;color:var(--accink);font-size:15px;line-height:1;padding:0}
+.chk.on{background:var(--acc);border-color:var(--acc)}
+.x{background:none;border:0;color:var(--mut);font-size:1.25rem;cursor:pointer;padding:4px 8px}
+.tag{font-size:.8125rem;font-weight:600;color:var(--warn)}
+.ok{color:var(--ok)}
+.empty{padding:18px 14px;color:var(--mut)}
+.total{font-family:Literata,Georgia,serif;font-size:1.4rem;margin:0 0 12px}
+.dots{display:flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.amt{font-weight:600;white-space:nowrap}
+.mv{display:flex;gap:8px;margin-bottom:12px}
+.mv .btn{flex:1;padding:14px 10px;font-size:1rem}
+.btn.out{background:var(--surf);color:var(--acc);border:2px solid var(--acc)}
+.mv .on{box-shadow:0 0 0 3px var(--line)}
+.sums{display:flex;border:1px solid var(--line);border-radius:3px;background:var(--surf);margin-bottom:16px}
+.sums div{flex:1;padding:10px 12px;border-right:1px solid var(--line);font-size:.8125rem;color:var(--mut)}
+.sums div:last-child{border:0}
+.sums b{display:block;font-size:1.0625rem;color:var(--ink)}
+.who{font-size:1.125rem;font-weight:600;overflow-wrap:anywhere}
+.val{font-size:1.125rem;font-weight:600;white-space:nowrap}
+.val.in{color:var(--ok)}
+.val.out{color:var(--warn)}
+.yr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.yr h2{margin:0;flex:1;font-size:1.4rem;text-align:center}
+.yr .btn{padding:8px 14px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8125rem;color:var(--mut);margin-bottom:16px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lg .a{background:var(--blbg);border:1px solid var(--bl)}
+.lg .b{border:1px dashed var(--bl)}
+.lg .c{width:6px;height:6px;border-radius:50%;background:var(--acc);margin:0 9px 0 3px}
+.dp{background:var(--surf);border:1px solid var(--line);border-radius:3px;padding:14px;margin-bottom:8px}
+.dl{font-weight:600;font-size:1.1rem;text-transform:capitalize}
+.hn{color:var(--bl);font-weight:600;margin:2px 0 6px}
+.dp .list{margin:10px 0 12px}
+.mo{margin-bottom:22px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--surf);border:1px solid var(--line);border-radius:3px;padding:6px}
+.wd{text-align:center;font-size:.6875rem;color:var(--mut);padding:2px 0}
+.dy{font:inherit;font-size:.9375rem;height:40px;border:1px solid transparent;border-radius:3px;background:none;color:var(--ink);cursor:pointer;position:relative;padding:0}
+.dy.hd{background:var(--blbg);color:var(--bl);font-weight:600}
+.dy.pf{border:1px dashed var(--bl);color:var(--bl)}
+.dy.td{font-weight:700;text-decoration:underline}
+.dy.sl{outline:2px solid var(--acc);outline-offset:-2px}
+.dy.ev::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+.hl{list-style:none;margin:6px 0 0;padding:0;font-size:.8125rem;color:var(--bl)}
+.tg{background:var(--surf);border:1px solid var(--line);border-radius:3px}
+.tr{display:grid;grid-template-columns:2fr 1.3fr 1.3fr 3fr 36px;border-bottom:1px solid var(--line);align-items:start}
+.tr>div{padding:8px 10px;border-right:1px solid var(--line);min-width:0}
+.th{font-weight:600;font-size:.75rem;color:var(--mut);background:var(--bg);text-transform:uppercase;letter-spacing:.04em}
+.tr input,.tr select,.tr textarea{width:100%;font:inherit;color:inherit;background:transparent;border:0;padding:4px 0;border-radius:0;resize:none;overflow:hidden}
+.tr>.x{margin:4px 0}
+.s-todo select,.s-doing select,.s-done select{padding:4px 8px;border-radius:3px;font-weight:600}
+.s-todo select{color:var(--am);background:var(--ambg)}
+.s-doing select{color:var(--bl);background:var(--blbg)}
+.s-done select{color:var(--ok);background:var(--okbg)}
+.s-done .ct input{text-decoration:line-through;color:var(--mut)}
+.late input{color:var(--warn);font-weight:600}
+.addrow{display:flex;justify-content:center;width:100%;padding:12px;background:none;border:0;color:var(--acc);cursor:pointer}
+.addrow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (max-width:640px){
+.th{display:none}
+.tr{grid-template-columns:1fr 1fr;position:relative}
+.tr>div{border-right:0;padding:6px 14px}
+.tr>div::before{content:attr(data-l);display:block;font-size:.6875rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ct,.cn{grid-column:1/-1}
+.tr>.x{position:absolute;top:4px;right:4px}
+.ct input{font-weight:600;padding-right:28px}
+}
+.pay{display:none;flex:1 1 100%;flex-wrap:wrap;gap:8px}
+form:has(option[value=out]:checked) .pay,form:has(option[value=in]:checked) .pay{display:flex}
+.pay input[type=text]{flex:1 1 150px}
+.s .val{font-size:inherit}
+.hr{display:grid;grid-template-columns:minmax(110px,2fr) repeat(7,minmax(34px,1fr)) 36px;border-bottom:1px solid var(--line);align-items:center}
+.hr>div{padding:8px 10px;border-right:1px solid var(--line);min-width:0}
+.hr.th>div:not(:first-child){text-align:center}
+.hr.th .now{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hr .hn input{width:100%;font:inherit;color:inherit;background:transparent;border:0;padding:4px 0;border-radius:0}
+.hc{display:flex;justify-content:center;align-items:center}
+.hc.now{background:var(--bg)}
+.hc input{width:22px;height:22px;accent-color:var(--acc);padding:0;margin:0;border:0;cursor:pointer}
+.hr>.x{margin:0 auto}
+@media (max-width:640px){
+.hr.th{display:none}
+.hr{grid-template-columns:repeat(7,1fr);position:relative;padding-bottom:6px}
+.hr>div{border-right:0;padding:6px 4px}
+.hr>.hn{grid-column:1/-1;padding:8px 14px}
+.hc{flex-direction:column;gap:4px}
+.hc::before{content:attr(data-l);font-size:.6875rem;color:var(--mut)}
+.hr>.x{position:absolute;top:4px;right:4px}
+.hn input{font-weight:600;padding-right:28px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Need's</h1>
+<p class="date" id="date"></p>
+<nav id="nav" aria-label="Seções"></nav>
+<main id="main"></main>
+</div>
+<script>
+const KEY='meudia.v1';
+let S={tasks:[],bills:[],events:[],habits:[],money:[]};
+let ui={mf:null,yr:new Date().getFullYear(),mo:new Date().getMonth(),wk:0,sel:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.tasks=S.tasks.map(t=>t.title!==undefined?t:{id:t.id,title:t.text||'',status:t.done?'done':'todo',due:'',notes:''});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const brl=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fd=s=>{const p=s.split('-');return p[2]+'/'+p[1]};
+const days=s=>Math.round((new Date(s+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const cmpEv=(a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''));
+const streak=h=>{const d=new Date();let n=0;if(!h.done.includes(ymd(d)))d.setDate(d.getDate()-1);while(h.done.includes(ymd(d))){n++;d.setDate(d.getDate()-1)}return n};
+const list=(rows,empty)=>'<div class="list">'+(rows.length?rows.join(''):'<div class="empty">'+empty+'</div>')+'</div>';
+
+const parseAmt=s=>{s=String(s).trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
+const rel=s=>{const n=days(s);return n===0?'Hoje':n===-1?'Ontem':fd(s)};
+const moneySorted=()=>[...S.money].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+const monthSum=()=>{const p=today().slice(0,7);let i=0,o=0;S.money.forEach(m=>{if(m.date.slice(0,7)===p){if(m.type==='in')i+=m.amt;else o+=m.amt}});return{in:i,out:o}};
+const moneyRow=m=>{const i=m.type==='in';
+ return '<div class="row"><div class="t"><div class="s">'+(i?'Recebido de':'Pago a')+'</div><div class="who">'+esc(m.name)+'</div><div class="s">'+rel(m.date)+(m.desc?' · '+esc(m.desc):'')+'</div></div><span class="val '+(i?'in':'out')+'">'+(i?'+ ':'− ')+brl(m.amt)+'</span><button class="x" data-a="dm" data-id="'+m.id+'" aria-label="Excluir movimentação">×</button></div>'};
+function occ(e,n){const p=e.date.split('-').map(Number),y=p[0],m=p[1],d=p[2];
+ if(e.rep==='day'||e.rep==='week')return ymd(new Date(y,m-1,d+n*(e.rep==='day'?1:7)));
+ if(e.rep==='month'){const t=new Date(y,m-1+n,1),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return ymd(new Date(t.getFullYear(),t.getMonth(),Math.min(d,dim)))}
+ return e.date}
+function autoPost(){const t=today();let ch=false;
+ S.events.forEach(e=>{if(e.kind!=='in'&&e.kind!=='out')return;if(e.rep==='none'&&e.n>=1)return;
+  let g=0;while(g++<400){const dt=occ(e,e.n||0);if(dt>t)break;
+   S.money.push({id:uid()+g,type:e.kind,name:e.name,amt:e.amt,date:dt,desc:e.title});e.n=(e.n||0)+1;ch=true;if(e.rep==='none')break}});
+ if(ch)save();return ch}
+const REP={none:'',day:'todo dia',week:'toda semana',month:'todo mês'};
+const evRow=e=>{const n=days(e.date),w=n===0?'Hoje':n===1?'Amanhã':fd(e.date),p=e.kind==='in'||e.kind==='out';
+ const pay=p?'<div class="s"><b class="val '+e.kind+'">'+(e.kind==='in'?'+ ':'− ')+brl(e.amt)+'</b> '+(e.kind==='in'?'de ':'para ')+'<b>'+esc(e.name)+'</b>'+(e.rep!=='none'?' · repete '+REP[e.rep]:'')+(e.rep==='none'&&e.n?' · registrado na Circulação':' · registro automático')+'</div>':'';
+ return '<div class="row'+(n<0&&!p?' done':'')+'"><div class="t">'+esc(e.title)+'<div class="s">'+w+(e.time?' às '+e.time:'')+'</div>'+pay+'</div><button class="x" data-a="de" data-id="'+e.id+'" aria-label="Excluir compromisso">×</button></div>'};
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const HC={};
+const holidays=y=>{if(HC[y])return HC[y];const E=easter(y),h={};
+ const put=(k,n,t)=>{h[k]=[n,t]};
+ [['01-01','Confraternização Universal'],['04-21','Tiradentes'],['05-01','Dia do Trabalho'],['07-09','Revolução Constitucionalista (SP)'],['09-07','Independência do Brasil'],['10-12','Nossa Senhora Aparecida'],['11-02','Finados'],['11-15','Proclamação da República'],['12-25','Natal']].forEach(a=>put(y+'-'+a[0],a[1],'f'));
+ if(y>=2024)put(y+'-11-20','Dia da Consciência Negra','f');
+ put(ymd(addD(E,-2)),'Sexta-feira Santa','f');
+ put(ymd(addD(E,-48)),'Carnaval','p');put(ymd(addD(E,-47)),'Carnaval','p');
+ put(ymd(addD(E,60)),'Corpus Christi','p');
+ return HC[y]=h};
+const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const V={};
+V.hoje=()=>{const t=today();
+ const pend=S.tasks.filter(x=>x.status!=='done').length;
+ const mo=monthSum();
+ const evT=S.events.filter(e=>e.date===t).length;
+ const hd=S.habits.filter(h=>h.done.includes(t)).length;
+ const nx=S.events.filter(e=>e.date>=t).sort(cmpEv).slice(0,3);
+ const rows=[['tarefas','Tarefas',pend?pend+(pend>1?' pendentes':' pendente'):'tudo em dia'],['circulacao','Circulação','saldo do mês: '+brl(mo.in-mo.out)],['agenda','Agenda',evT?evT+(evT>1?' compromissos hoje':' compromisso hoje'):'nada marcado hoje'],['habitos','Hábitos',S.habits.length?hd+' de '+S.habits.length+' feitos hoje':'nenhum criado']];
+ return '<div class="list">'+rows.map(r=>'<a class="row link" href="#'+r[0]+'"><span>'+r[1]+'</span><b>'+r[2]+'</b></a>').join('')+'</div>'
+ +'<h2>Próximos compromissos</h2>'+list(nx.map(evRow),'Nenhum compromisso à vista. Adicione um na Agenda.')
+ +'<h2>Últimas movimentações</h2>'+list(moneySorted().slice(0,3).map(moneyRow),'Nenhuma movimentação registrada ainda.')};
+const ST={todo:'A fazer',doing:'Em andamento',done:'Concluída'};
+V.tarefas=()=>{const t=today();
+ const rows=S.tasks.map(k=>{const late=k.status!=='done'&&k.due&&k.due<t;
+  return '<div class="tr s-'+k.status+'">'
+  +'<div class="c ct" data-l="Título"><input type="text" data-t="'+k.id+'" data-k="title" value="'+esc(k.title)+'" placeholder="Nome da tarefa" aria-label="Título"></div>'
+  +'<div class="c" data-l="Status"><select data-t="'+k.id+'" data-k="status" aria-label="Status">'+Object.keys(ST).map(s=>'<option value="'+s+'"'+(s===k.status?' selected':'')+'>'+ST[s]+'</option>').join('')+'</select></div>'
+  +'<div class="c'+(late?' late':'')+'" data-l="Prazo"><input type="date" data-t="'+k.id+'" data-k="due" value="'+esc(k.due)+'" aria-label="Prazo"></div>'
+  +'<div class="c cn" data-l="Anotações"><textarea rows="1" data-t="'+k.id+'" data-k="notes" placeholder="Anotações" aria-label="Anotações">'+esc(k.notes)+'</textarea></div>'
+  +'<button class="x" data-a="dt" data-id="'+k.id+'" aria-label="Excluir tarefa">×</button></div>'}).join('');
+ return '<h2 style="margin-top:0">Tarefas</h2><div class="tg"><div class="tr th"><div>Título</div><div>Status</div><div>Prazo</div><div>Anotações</div><div></div></div>'+(rows||'<div class="empty">Nenhuma tarefa ainda. Toque no + para criar a primeira.</div>')+'<button class="addrow" data-a="at" aria-label="Nova tarefa" title="Nova tarefa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'};
+V.circulacao=()=>{const mo=monthSum(),f=ui.mf;
+ const form=f?'<form data-f="money"><input type="hidden" name="type" value="'+f+'"><input type="text" name="name" placeholder="'+(f==='in'?'Quem enviou o dinheiro':'Quem recebeu o dinheiro')+'" required aria-label="Nome"><input type="text" name="amt" inputmode="decimal" placeholder="Valor (R$)" size="10" required aria-label="Valor"><input type="date" name="date" value="'+today()+'" required aria-label="Data"><input type="text" name="desc" placeholder="Descrição (opcional)" aria-label="Descrição"><button class="btn'+(f==='out'?' out':'')+'">'+(f==='in'?'Registrar recebimento':'Registrar pagamento')+'</button></form>':'';
+ return '<h2 style="margin-top:0">Circulação monetária</h2>'+'<div class="mv"><button class="btn'+(f==='in'?' on':'')+'" data-a="mf" data-id="in" aria-pressed="'+(f==='in')+'">+ Recebimento</button><button class="btn out'+(f==='out'?' on':'')+'" data-a="mf" data-id="out" aria-pressed="'+(f==='out')+'">− Pagamento</button></div>'+form
+ +'<div class="sums"><div>Recebido no mês<b>'+brl(mo.in)+'</b></div><div>Pago no mês<b>'+brl(mo.out)+'</b></div><div>Saldo<b>'+brl(mo.in-mo.out)+'</b></div></div>'
+ +list(moneySorted().map(moneyRow),'Nada registrado. Toque em Recebimento ou Pagamento para começar.')};
+V.agenda=()=>{const y=ui.yr,m=ui.mo,t=today(),sel=ui.sel||t,hol=holidays(y),has={};
+ S.events.forEach(e=>{has[e.date]=1});
+ const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),names=[];
+ let cells=WD.map(w=>'<span class="wd">'+w+'</span>').join('')+'<span></span>'.repeat(first);
+ for(let d=1;d<=dim;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),h=hol[k];
+  if(h)names.push('<b>'+d+'</b> '+h[0]+(h[1]==='p'?' (ponto facultativo)':''));
+  cells+='<button class="dy'+(h?(h[1]==='p'?' pf':' hd'):'')+(k===t?' td':'')+(k===sel?' sl':'')+(has[k]?' ev':'')+'" data-a="sd" data-id="'+k+'" aria-label="'+d+' de '+MN[m]+(h?', '+h[0]:'')+'">'+d+'</button>'}
+ const grid='<div class="mo"><div class="cal">'+cells+'</div>'+(names.length?'<ul class="hl">'+names.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'')+'</div>';
+ const hs=holidays(+sel.slice(0,4))[sel],dEv=S.events.filter(e=>e.date===sel).sort(cmpEv);
+ const long=new Date(sel+'T00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const panel='<div class="dp" id="dp"><div class="dl">'+long+'</div>'+(hs?'<div class="hn">'+hs[0]+(hs[1]==='p'?' (ponto facultativo)':'')+'</div>':'')
+  +list(dEv.map(evRow),'Nada marcado neste dia.')
+  +'<form data-f="event"><select name="kind" aria-label="Tipo"><option value="ev">Compromisso</option><option value="out">Pagamento</option><option value="in">Recebimento</option></select><input type="text" name="title" placeholder="Compromisso, lembrete ou descrição" required aria-label="Título"><input type="date" name="date" value="'+sel+'" required aria-label="Data"><input type="time" name="time" aria-label="Hora"><div class="pay"><input type="text" name="name" placeholder="Nome de quem recebe ou envia" aria-label="Nome"><input type="text" name="amt" inputmode="decimal" placeholder="Valor (R$)" size="10" aria-label="Valor"><select name="rep" aria-label="Repetição"><option value="none">Não repete</option><option value="day">Todo dia</option><option value="week">Toda semana</option><option value="month">Todo mês</option></select></div><button class="btn">Adicionar à agenda</button></form></div>';
+ const nx=S.events.filter(e=>e.date>=t).sort(cmpEv).slice(0,3);
+ return '<div class="yr"><button class="btn out" data-a="mv" data-id="-1" aria-label="Mês anterior">‹</button><h2>'+MN[m]+' '+y+'</h2><button class="btn out" data-a="mv" data-id="1" aria-label="Próximo mês">›</button><button class="btn out" data-a="tdy">Hoje</button></div>'
+  +'<div class="lg"><span><i class="a"></i>Feriado</span><span><i class="b"></i>Ponto facultativo</span><span><i class="c"></i>Compromisso</span></div>'
+  +grid+panel+'<h2>Próximos compromissos</h2>'+list(nx.map(evRow),'Nenhum compromisso à vista.')};
+V.habitos=()=>{const t=today(),now=new Date(),st=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()+7*ui.wk);
+ const ds=[0,1,2,3,4,5,6].map(i=>new Date(st.getFullYear(),st.getMonth(),st.getDate()+i)),keys=ds.map(ymd);
+ const fm=d=>d.getDate()+' '+MN[d.getMonth()].slice(0,3).toLowerCase();
+ const lab=i=>WD[i]+' '+ds[i].getDate();
+ const head='<div class="hr th"><div>Hábito</div>'+ds.map((d,i)=>'<div class="'+(keys[i]===t?'now':'')+'">'+lab(i)+'</div>').join('')+'<div></div></div>';
+ const rows=S.habits.map(h=>{const c=keys.filter(k=>h.done.includes(k)).length,s=streak(h);
+  return '<div class="hr"><div class="hn"><input type="text" data-hn="'+h.id+'" value="'+esc(h.name)+'" placeholder="Nome do hábito" aria-label="Nome do hábito"><div class="s">'+c+' de 7 na semana'+(s?' · '+s+(s>1?' dias seguidos':' dia seguido'):'')+'</div></div>'
+  +keys.map((k,i)=>'<div class="hc'+(k===t?' now':'')+'" data-l="'+lab(i)+'"><input type="checkbox" data-h="'+h.id+'" data-hd="'+k+'"'+(h.done.includes(k)?' checked':'')+' aria-label="'+esc(h.name||'Hábito')+', '+lab(i)+'"></div>').join('')
+  +'<button class="x" data-a="dh" data-id="'+h.id+'" aria-label="Excluir hábito">×</button></div>'}).join('');
+ return '<div class="yr"><button class="btn out" data-a="hw" data-id="-1" aria-label="Semana anterior">‹</button><h2>'+fm(ds[0])+' – '+fm(ds[6])+'</h2><button class="btn out" data-a="hw" data-id="1" aria-label="Próxima semana">›</button><button class="btn out" data-a="htd">Hoje</button></div>'
+  +'<div class="tg">'+head+(rows||'<div class="empty">Nenhum hábito ainda. Toque no + para criar o primeiro.</div>')+'<button class="addrow" data-a="ah" aria-label="Novo hábito" title="Novo hábito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'};
+const tabs=[['hoje','Hoje'],['tarefas','Tarefas'],['circulacao','Circulação'],['agenda','Agenda'],['habitos','Hábitos']];
+const ic={hoje:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',tarefas:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/>',circulacao:'<path d="M4 8h15l-3-3.5M20 16H5l3 3.5"/>',agenda:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',habitos:'<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>'};
+const route=()=>{const h=location.hash.slice(1);return V[h]?h:'hoje'};
+function render(){const r=route();
+ $('#nav').innerHTML=tabs.map(t=>'<a href="#'+t[0]+'"'+(t[0]===r?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[t[0]]+'</svg><span>'+t[1]+'</span></a>').join('');
+ $('#main').innerHTML=V[r]();
+ $('#date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});fit()}
+function fit(){document.querySelectorAll('#main textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
+
+const find=(k,id)=>S[k].find(x=>x.id===id);
+const act={
+ at:()=>{S.tasks.push({id:uid(),title:'',status:'todo',due:'',notes:''})},
+ dt:id=>{S.tasks=S.tasks.filter(x=>x.id!==id)},
+ hw:id=>{ui.wk+=+id},
+ htd:()=>{ui.wk=0},
+ ah:()=>{S.habits.push({id:uid(),name:'',done:[]})},
+ tb:id=>{const b=find('bills',id);b.paid=!b.paid},
+ db:id=>{S.bills=S.bills.filter(x=>x.id!==id)},
+ de:id=>{S.events=S.events.filter(x=>x.id!==id)},
+ dh:id=>{S.habits=S.habits.filter(x=>x.id!==id)},
+ mf:id=>{ui.mf=ui.mf===id?null:id},
+ dm:id=>{S.money=S.money.filter(x=>x.id!==id)},
+ mv:id=>{let m=ui.mo+ +id,y=ui.yr;if(m<0){m=11;y--}else if(m>11){m=0;y++}ui.mo=m;ui.yr=y},
+ sd:id=>{ui.sel=id;ui.yr=+id.slice(0,4);ui.mo=+id.slice(5,7)-1},
+ tdy:()=>{const n=new Date();ui.yr=n.getFullYear();ui.mo=n.getMonth();ui.sel=today()}};
+const add={
+ bill:d=>S.bills.push({id:uid(),name:d.name.trim(),amt:parseFloat(String(d.amt).replace(/\./g,'').replace(',','.'))||0,due:d.due,paid:false}),
+ event:d=>{const p=d.kind==='in'||d.kind==='out',e={id:uid(),title:d.title.trim(),date:d.date,time:d.time||''};
+  if(p){const amt=parseAmt(d.amt);if(!(amt>0)||!(d.name||'').trim())return;Object.assign(e,{kind:d.kind,name:d.name.trim(),amt,rep:d.rep||'none',n:0})}
+  S.events.push(e);ui.sel=e.date;autoPost()},
+ money:d=>{const amt=parseAmt(d.amt);if(!(amt>0))return;const m={id:uid(),type:d.type==='in'?'in':'out',name:d.name.trim(),amt,date:d.date,desc:(d.desc||'').trim()};S.money.push(m);ui.mf=null}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;act[b.dataset.a](b.dataset.id);save();render();if(b.dataset.a==='mf'){const i=$('#main form input[type=text]');if(i)i.focus()}if(b.dataset.a==='at'){const l=document.querySelectorAll('#main input[data-k=title]');if(l.length)l[l.length-1].focus()}if(b.dataset.a==='ah'){const l=document.querySelectorAll('#main input[data-hn]');if(l.length)l[l.length-1].focus()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;add[f.dataset.f](Object.fromEntries(new FormData(f)));save();render();const i=$('#main input');if(i)i.focus()});
+document.addEventListener('input',e=>{const el=e.target;if(el.name==='kind'&&el.form)el.form.querySelectorAll('.pay input[type=text]').forEach(i=>i.required=el.value!=='ev');const ds=el.dataset||{};if(ds.hd){const h=S.habits.find(x=>x.id===ds.h);if(h){h.done=el.checked?[...new Set(h.done.concat(ds.hd))]:h.done.filter(d=>d!==ds.hd);save();render()}return}if(ds.hn){const h=S.habits.find(x=>x.id===ds.hn);if(h){h.name=el.value;save()}return}const k=ds.k;if(!k)return;const t=S.tasks.find(x=>x.id===el.dataset.t);if(!t)return;t[k]=el.value;if(el.tagName==='TEXTAREA'){el.style.height='auto';el.style.height=el.scrollHeight+'px'}save();if(k==='status')render()});
+addEventListener('hashchange',()=>{ui.mf=null;render()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+autoPost();
+let curDay=today();const tick=()=>{const p=autoPost(),nd=today()!==curDay;if(nd)curDay=today();if(p||nd)render()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+setInterval(tick,60000);
+render();
+</script>
+</body>
+</html>
